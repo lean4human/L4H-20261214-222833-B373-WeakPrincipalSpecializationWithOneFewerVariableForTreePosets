@@ -9,5 +9,35 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-222833-B373-WeakPrincipalSpecializationWithOneFewerVariableForTreePosets",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "c0c430f6646b4392420b28dae16995c49b06f66d84bfd3de626032248bee151d",
+      "source": {
+        "revision": "9cf11863309ee5a5cf778c4b768d5afda4793dd1",
+        "path": "README.md",
+        "sha256": "3c886343d41646711dd910259efe91ec10d5e931583f703b018878254300ca21",
+        "authors": [
+          "Jean-Christophe Aval",
+          "Karimatou Djenabou",
+          "Peter R. W. McNamara"
+        ],
+        "locator": "Section Five, subsection Three, discussion across pages 612 and 613, the all-weak analogue of Conjecture Five dot Three.",
+        "prior_credit": "Jean-Christophe Aval, Karimatou Djenabou, and Peter R. W. McNamara posed the sufficient-order question and reported computational evidence consistent with the all-weak analogue at one fewer variable than elements."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every integer $n\\ge 2$, let $P$ and $Q$ be finite posets with exactly $n$ elements each, whose undirected Hasse diagrams are trees. Does\n$$W_{n-1}(P;q)=W_{n-1}(Q;q)$$\nimply that $P$ and $Q$ are isomorphic as posets?",
+          "title": "Does weak principal specialization in one fewer variable distinguish tree posets?",
+          "value": "A resolution would determine whether the distribution of total values of weakly order-preserving maps to a chain with one fewer element recovers a tree poset up to order isomorphism."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 2$，设 $P$ 和 $Q$ 是各有恰好 $n$ 个元素的有限偏序，且二者的无向哈斯图都是树。若\n$$W_{n-1}(P;q)=W_{n-1}(Q;q),$$\n是否必有 $P$ 与 $Q$ 作为偏序同构？",
+          "title": "变量数比元素数少一的全弱主特化能否区分树形偏序",
+          "value": "解决本题可判断，把树形偏序弱保序地映到元素数少一的链时，映射取值总和的分布能否恢复该偏序的同构类型。"
+        }
+      }
+    }
+  }
 }
