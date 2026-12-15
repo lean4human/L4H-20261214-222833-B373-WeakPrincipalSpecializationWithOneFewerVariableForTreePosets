@@ -5,11 +5,17 @@ def wishpool_target_prop : Prop :=
     let covers (a b : α) : Prop := a < b ∧ ¬ (∃ c : α, a < c ∧ c < b)
     { Adj := fun a b => covers a b ∨ covers b a
       symm := by
-        intro a b h
-        exact h.elim Or.inr Or.inl
+        constructor
+        intro a b adjacent
+        rcases adjacent with cover | cover
+        · exact Or.inr cover
+        · exact Or.inl cover
       loopless := by
-        intro a h
-        exact h.elim (fun cover => lt_irrefl a cover.1) (fun cover => lt_irrefl a cover.1) }
+        constructor
+        intro a adjacent
+        rcases adjacent with cover | cover
+        · exact (lt_irrefl a) cover.1
+        · exact (lt_irrefl a) cover.1 }
   let coefficient (α : Type) [Fintype α] [PartialOrder α] (k d : ℕ) : ℕ :=
     Nat.card {f : α → Fin k //
       Monotone f ∧ Finset.sum (Finset.univ : Finset α) (fun a => (f a).val) = d}
