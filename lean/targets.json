@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "43539452728526e8d238136f0dfae1f65e0abf8cf46f9a532c9f6b7ea692ca5e",
-      "source": {
-        "revision": "ef5b5efc6662da4fcd0dc9a28b898d93f4c96f1b",
-        "path": "README.md",
-        "sha256": "15acf85c084d0e235b88785ed4f06e28caad72acf4e28ac5d268ad8af204ba13",
-        "authors": [
-          "Jean-Christophe Aval",
-          "Karimatou Djenabou",
-          "Peter R. W. McNamara"
-        ],
-        "locator": "Section Five, subsection Three, discussion across pages 612 and 613, the all-weak analogue of Conjecture Five dot Three.",
-        "prior_credit": "Jean-Christophe Aval, Karimatou Djenabou, and Peter R. W. McNamara posed the sufficient-order question and reported computational evidence consistent with the all-weak analogue at one fewer variable than elements."
-      },
       "reading": {
         "en": {
           "statement": "For every integer $n\\ge 2$, let $P$ and $Q$ be finite posets with exactly $n$ elements each, whose undirected Hasse diagrams are trees. Does\n$$W_{n-1}(P;q)=W_{n-1}(Q;q)$$\nimply that $P$ and $Q$ are isomorphic as posets?",
@@ -37,7 +23,45 @@
           "title": "变量数比元素数少一的全弱主特化能否区分树形偏序",
           "value": "解决本题可判断，把树形偏序弱保序地映到元素数少一的链时，映射取值总和的分布能否恢复该偏序的同构类型。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "At size two, the palette contains only zero and both tree posets are two-element chains. Degrees above the maximum attainable sum have zero counts on both sides.",
+        "correspondence": {
+          "conclusion": "There exists an order isomorphism between the two posets.",
+          "correspondence": "The Lean proposition expresses polynomial equality by comparing the counts at each natural degree. The tree assumptions use the undirected cover graphs, and the consequent is the existence of an order isomorphism.",
+          "definitions": "The all-weak specialization sums a monomial over weakly order-preserving maps to the zero-based palette. Its exponent is the sum of the assigned values. The undirected Hasse graph joins pairs of elements related by a cover.",
+          "hypotheses": "Both carriers are finite partial orders of the same specified size, at least two. Both undirected Hasse graphs are trees. The specialization has one fewer variable than the common size and agrees between the two posets.",
+          "reviewer": "site-review-3OHd25Z1mjFSpxp0f46FG-2crwYjbAyTB-QaSYoqdt4",
+          "scope": "The question fixes one specialization order for each size and includes all tree posets at that size, with rooted tree posets as a special case. The paper presents the all-weak version with computational support.",
+          "source_statement": "For every integer $n\\ge 2$ and every pair of tree posets $P,Q$ of size $n$, does $W_{n-1}(P;q)=W_{n-1}(Q;q)$ imply $P\\cong Q$ as posets? This is the all-weak instance of Conjecture 5.3 identified in Section 5.3 on journal pages 612–613."
+        },
+        "dependencies": "The formal statement uses Mathlib partial orders, finite types, simple graphs, tree predicates, monotone maps, finite sums, cardinalities, and order isomorphisms. The source interpretation uses Definition 2.3, equation (3), and the specialization rule in Section 5.3.",
+        "domains": "The size, palette order, and coefficient degrees use natural numbers. Each palette consists of the consecutive values starting at zero. Both poset carriers are finite, and their graph vertices are their poset elements. The source polynomial has integer coefficients.",
+        "evidence": {
+          "audit_sha256": "46597a5973420ba1fdf02907fb44509adc7be468a29ae4f7eee9611a8c17e1b4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b4db163afd8d30c86940a364f6aef1f4a1a7378d87c783adc144de8139e1c07a"
+        },
+        "nonvacuity": "Finite chains give tree posets at every allowed size. Each has an all-zero admissible assignment. Identifying a poset with a relabeled copy gives pairwise instances of the polynomial equality hypothesis.",
+        "preparer": "site-publication-ef5b5efc6662da4fcd0dc9a28b898d93f4c96f1b",
+        "reviewer": "site-review-3OHd25Z1mjFSpxp0f46FG-2crwYjbAyTB-QaSYoqdt4",
+        "source_sha256": "15acf85c084d0e235b88785ed4f06e28caad72acf4e28ac5d268ad8af204ba13",
+        "target_digest": "43539452728526e8d238136f0dfae1f65e0abf8cf46f9a532c9f6b7ea692ca5e"
+      },
+      "source": {
+        "authors": [
+          "Jean-Christophe Aval",
+          "Karimatou Djenabou",
+          "Peter R. W. McNamara"
+        ],
+        "locator": "Section Five, subsection Three, discussion across pages 612 and 613, the all-weak analogue of Conjecture Five dot Three.",
+        "path": "README.md",
+        "prior_credit": "Jean-Christophe Aval, Karimatou Djenabou, and Peter R. W. McNamara posed the sufficient-order question and reported computational evidence consistent with the all-weak analogue at one fewer variable than elements.",
+        "revision": "ef5b5efc6662da4fcd0dc9a28b898d93f4c96f1b",
+        "sha256": "15acf85c084d0e235b88785ed4f06e28caad72acf4e28ac5d268ad8af204ba13"
+      },
+      "state": "ready",
+      "target_digest": "43539452728526e8d238136f0dfae1f65e0abf8cf46f9a532c9f6b7ea692ca5e"
     }
   }
 }

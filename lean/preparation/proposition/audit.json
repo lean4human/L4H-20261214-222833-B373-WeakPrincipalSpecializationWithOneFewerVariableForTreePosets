@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The list of variables in Conjecture 5.3 ends at exponent two less than the size. Size two gives one variable, and sizes below two fall outside the positive orders used here.",
+      "clause": "size-range",
+      "conclusion": "The order-isomorphism implication is asserted uniformly for the allowed sizes.",
+      "definitions": "Natural numbers with the displayed lower bound represent precisely the README integers starting at two.",
+      "dependencies": "The order calculation uses natural-number subtraction. Paper lines 1031–1034 specify the order of a specialization by its number of retained variables.",
+      "hypotheses": "The lower bound makes subtraction of one in the specialization order ordinary positive subtraction.",
+      "nonvacuity": "Two-element chains meet the lower bound. A chain supplies a tree poset at every larger size.",
+      "quantifiers": "Target.lean line 22 binds the common size universally before either carrier.",
+      "scope_and_credit": "Conjecture 5.3 on journal page 612 supplies the size-relative order. The weak substitution on page 613 keeps that order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower bound and cardinality assumptions ensure both types have at least two elements.",
+      "clause": "finite-posets-of-equal-size",
+      "conclusion": "The implication compares equal-sized posets and returns an isomorphism of the specified partial orders.",
+      "definitions": "A Fintype instance enumerates the carrier, and a PartialOrder instance supplies the poset relation.",
+      "dependencies": "Fintype.card counts all carrier elements. Transport of structure along a bijection preserves covers and gives a bijection on the counted maps preserving their sums.",
+      "hypotheses": "Both cardinality assumptions refer to the same previously bound size. The partial orders may be independently chosen.",
+      "nonvacuity": "Any finite abstract poset can be encoded by transporting its order to a finite carrier in Type using a bijection. This also allows testing distinct presentations of the same poset.",
+      "quantifiers": "Target.lean lines 23–25 bind the two carriers and their finite-type and partial-order instances universally, then impose two cardinality equalities.",
+      "scope_and_credit": "Paper lines 1058–1059 say the posets have the stated number of elements. The README makes the pairwise reading explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An element cannot cover itself by strict-order irreflexivity. A comparable pair with an intermediate element contributes no edge.",
+      "clause": "hasse-cover-adjacency",
+      "conclusion": "This constructs the undirected Hasse graph used in both tree hypotheses.",
+      "definitions": "A cover requires strict comparison and an empty open interval. Adjacency uses the disjunction of the two cover directions.",
+      "dependencies": "Lines 7–12 certify symmetry by exchanging the two cover disjuncts. Lines 13–18 certify absence of loops by extracting the impossible strict self-comparison from either disjunct.",
+      "hypotheses": "The cover relation uses the given partial order, and the graph takes all carrier elements as vertices.",
+      "nonvacuity": "The unique comparable pair of a two-element chain is a cover and gives an edge.",
+      "quantifiers": "Target.lean lines 4–6 define adjacency for every pair of elements of an arbitrary partial-order carrier.",
+      "scope_and_credit": "The cover test is the definition in paper.txt lines 286–288, with the directions discarded to express the tree condition of line 135.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A disconnected Hasse graph fails connectedness. A diamond has a cycle in its undirected Hasse graph and fails acyclicity.",
+      "clause": "tree-hypotheses",
+      "conclusion": "The equality hypothesis and isomorphism consequent concern the underlying partial orders whose graphs satisfy the tree predicate.",
+      "definitions": "For a simple graph, the tree predicate expresses connectedness and acyclicity.",
+      "dependencies": "Each tree predicate is determined by the SimpleGraph constructed using the relevant partial order's covers.",
+      "hypotheses": "The graph of each poset is its own Hasse graph. All posets with such a tree are admitted, including those with several minimal elements.",
+      "nonvacuity": "A chain has a path as its cover graph. A three-element poset with two minimal elements below a greatest element also has a tree cover graph.",
+      "quantifiers": "Target.lean lines 26–27 require the tree predicate separately for each quantified carrier.",
+      "scope_and_credit": "Paper.txt line 135 defines a poset that is a tree by its Hasse diagram. Lines 146–147 introduce the additional condition for rooted trees separately.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeating the same color on an edge is allowed. At palette size one every element must have the single color zero.",
+      "clause": "weak-maps",
+      "conclusion": "Exactly the maps admitted by the source's all-weak specialization enter the weight count.",
+      "definitions": "Fin k represents the consecutive integers starting at zero and ending one below the palette size. Monotone permits equal images of comparable elements.",
+      "dependencies": "The order on Fin k agrees with the natural order on its values. Paper lines 278–281 give the weak order condition and lines 320–325 give when strict conditions occur.",
+      "hypotheses": "The color relation uses the usual order on Fin k. Natural labeling in the paper makes every cover weak, so any weak order-preserving map is eligible.",
+      "nonvacuity": "All constant maps to an available color are monotone, including for the longest chain at a given size.",
+      "quantifiers": "Target.lean lines 19–21 count maps defined on the entire finite carrier and constrained at every ordered pair by Monotone.",
+      "scope_and_credit": "The zero-based values follow from paper.txt lines 1039–1042. The weak convention comes from the replacement on lines 1085–1086 and the definition on lines 338–341.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The unique all-zero map contributes one at degree zero. Each element contributes at most one less than the palette size, giving a finite upper bound on degrees.",
+      "clause": "coefficient-count",
+      "conclusion": "Each map of the given total contributes one to the coefficient of that degree in the integer polynomial.",
+      "definitions": "Finset.univ ranges over every element once. The sum of the numeric images is the total weight, and Nat.card counts the subtype of monotone maps having that weight.",
+      "dependencies": "In equation (3) each map contributes one variable factor per element. The specialization substitutes a power of the indeterminate for each retained variable, so multiplying the factors adds the shifted color indices. Terms using higher variables vanish.",
+      "hypotheses": "The domain and palette are finite, so the function space and each counted subtype are finite.",
+      "nonvacuity": "For a two-element chain with a one-color palette, the sole admissible function has total zero and gives the constant polynomial one.",
+      "quantifiers": "The definition on Target.lean lines 19–21 takes a palette size and an arbitrary natural degree for each finite poset.",
+      "scope_and_credit": "This recovers the interpretation stated on paper.txt lines 1035–1042 for the all-weak enumerator defined on lines 332–341.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At size two both constant polynomials are one. All degrees beyond the sum bound have zero coefficients on both sides.",
+      "clause": "specialization-equality",
+      "conclusion": "The coefficientwise hypothesis is equivalent in both directions to equality of the two source polynomials.",
+      "definitions": "An integer polynomial is determined by its degree coefficients, and natural-number counts embed injectively into the integers.",
+      "dependencies": "The finite coefficient construction on lines 19–21 and uniqueness of polynomial coefficients justify replacing a polynomial equality by the family of count equalities.",
+      "hypotheses": "The specialization order is the common size minus one for each poset, so the largest palette value is two less than the common size.",
+      "nonvacuity": "Relabeling gives equal coefficients through a weight-preserving bijection. With three elements and two colors, the chain has one monotone map of total one, while the poset with a least element and two maximal elements has two.",
+      "quantifiers": "Target.lean line 28 requires equality for every natural degree at the same specialization order on both posets.",
+      "scope_and_credit": "Paper.txt lines 1058–1059 fix the order for Conjecture 5.3. The replacement on lines 1085–1086 retains that exact order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the minimum size both posets are chains, so an order isomorphism follows from the two-element chain structure.",
+      "clause": "order-isomorphism",
+      "conclusion": "This is the pairwise meaning of the paper's word “distinguishes” and the express conclusion of both frozen README statements.",
+      "definitions": "Nonempty of OrderIso means there exists a bijection preserving and reflecting the partial order.",
+      "dependencies": "OrderIso expresses the isomorphism in the consequent. Its existence is a proposition through Nonempty.",
+      "hypotheses": "The isomorphism is between the original poset carriers with their declared partial orders.",
+      "nonvacuity": "Transporting a poset by a relabeling gives an isomorphism and preserves the counts by precomposition, even when the presentations have different carrier types.",
+      "quantifiers": "Target.lean line 29 returns an existential conclusion for each pair meeting the preceding assumptions.",
+      "scope_and_credit": "The conclusion implements the fixed-order all-weak analogue attributed to Aval, Djenabou, and McNamara in Section 5.3.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b4db163afd8d30c86940a364f6aef1f4a1a7378d87c783adc144de8139e1c07a",
+  "repository": "lean4human/L4H-20261214-222833-B373-WeakPrincipalSpecializationWithOneFewerVariableForTreePosets",
+  "reviewer_operation": "site-review-3OHd25Z1mjFSpxp0f46FG-2crwYjbAyTB-QaSYoqdt4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen paper identifies the authors, title, journal, year, and DOI on lines 4–7. Its Section 5.3 first gives the specialization and its coefficient interpretation on lines 1031–1042. Journal page 612, paper.txt lines 1058–1059, gives the order with last exponent two less than the number of elements. The start of journal page 613, lines 1085–1086, says “Our computations are consistent\nwith Conjectures 5.2 and 5.3 remaining true when K P is replaced by KP .” The notation is resolved by lines 320–341, which reserve KP for all weak edges. Applying the stated substitution to Conjecture 5.3 produces the README question and leaves the size, tree condition, and specialization order intact. Definition 2.3 and the cover definition on lines 278–301 give the map and edge conditions, and line 135 gives the tree convention. The separate broad question at lines 1077–1085 asks which specialization orders suffice. Conjecture 5.2 uses one additional variable, and Section 5.4 concerns orientation multisets. The English and Chinese frozen questions both specify the same size bound, graph assumptions, polynomial equality, and order-isomorphism consequent. The earlier candidate review left the permanent number unresolved. The current provided context identifies the existing B373 repository with the same question slug and binds both frozen file paths to source revision ef5b5efc6662da4fcd0dc9a28b898d93f4c96f1b, registration revision 3. This review concerns that record. The SHA-256 of the 1124 raw Target.lean bytes is 43539452728526e8d238136f0dfae1f65e0abf8cf46f9a532c9f6b7ea692ca5e. It matches the context digest and the repaired candidate digest in prior-review.json, which records c0c430f6646b4392420b28dae16995c49b06f66d84bfd3de626032248bee151d as the superseded digest. The prior repaired statement is also identical byte for byte, including its final newline. The paper text has SHA-256 0ae3aa1711ff4c18c7e1f24b4d013d8527bf7870e64dedf238e6101a02dee5b8, matching the paper identified by the earlier review.",
+  "source_digest": "15acf85c084d0e235b88785ed4f06e28caad72acf4e28ac5d268ad8af204ba13",
+  "target_id": "proposition"
+}
