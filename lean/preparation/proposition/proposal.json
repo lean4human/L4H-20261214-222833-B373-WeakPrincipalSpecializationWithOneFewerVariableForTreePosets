@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $n\\ge 2$",
+      "id": "size-range",
+      "lean_fragment": "  ∀ (n : ℕ), 2 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $P$ and $Q$ be finite posets with exactly $n$ elements each",
+      "id": "finite-posets-of-equal-size",
+      "lean_fragment": "    ∀ (P Q : Type) [Fintype P] [Fintype Q] [PartialOrder P] [PartialOrder Q],\n      Fintype.card P = n →\n      Fintype.card Q = n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The undirected Hasse diagram joins two elements by an edge exactly when one covers the other.\n",
+      "id": "hasse-cover-adjacency",
+      "lean_fragment": "  let hasse (α : Type) [PartialOrder α] : SimpleGraph α :=\n    let covers (a b : α) : Prop := a < b ∧ ¬ (∃ c : α, a < c ∧ c < b)\n    { Adj := fun a b => covers a b ∨ covers b a\n      symm := by\n        constructor\n        intro a b adjacent\n        rcases adjacent with cover | cover\n        · exact Or.inr cover\n        · exact Or.inl cover\n      loopless := by\n        constructor\n        intro a adjacent\n        rcases adjacent with cover | cover\n        · exact (lt_irrefl a) cover.1\n        · exact (lt_irrefl a) cover.1 }",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "whose undirected Hasse diagrams are trees",
+      "id": "tree-hypotheses",
+      "lean_fragment": "      (hasse P).IsTree →\n      (hasse Q).IsTree →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "where the sum is over the maps $f:P\\to\\{0,\\ldots,k-1\\}$ satisfying $f(a)\\le f(b)$ whenever $a\\le_P b$.",
+      "id": "weak-maps",
+      "lean_fragment": "  let coefficient (α : Type) [Fintype α] [PartialOrder α] (k d : ℕ) : ℕ :=\n    Nat.card {f : α → Fin k //\n      Monotone f ∧ Finset.sum (Finset.univ : Finset α) (fun a => (f a).val) = d}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $k\\ge 1$ be an integer and $q$ an indeterminate. For a finite poset $P$, its all-weak principal specialization of order $k$ is\n$$W_k(P;q)=\\sum_f q^{\\sum_{p\\in P}f(p)}\\in\\mathbb{Z}[q],$$\nwhere the sum is over the maps $f:P\\to\\{0,\\ldots,k-1\\}$ satisfying $f(a)\\le f(b)$ whenever $a\\le_P b$.",
+      "id": "coefficient-count",
+      "lean_fragment": "  let coefficient (α : Type) [Fintype α] [PartialOrder α] (k d : ℕ) : ℕ :=\n    Nat.card {f : α → Fin k //\n      Monotone f ∧ Finset.sum (Finset.univ : Finset α) (fun a => (f a).val) = d}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$W_{n-1}(P;q)=W_{n-1}(Q;q)$$",
+      "id": "specialization-equality",
+      "lean_fragment": "      (∀ d : ℕ, coefficient P (n - 1) d = coefficient Q (n - 1) d) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "imply that $P$ and $Q$ are isomorphic as posets?",
+      "id": "order-isomorphism",
+      "lean_fragment": "      Nonempty (OrderIso P Q)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ef5b5efc6662da4fcd0dc9a28b898d93f4c96f1b",
+  "reading": {
+    "en": {
+      "contribution": "The formulation isolates this choice of specialization order. It asks whether two equally sized tree posets must be isomorphic whenever their weak order-preserving assignments have the same counts for every total.",
+      "credit": "Jean-Christophe Aval, Karimatou Djenabou, and Peter R. W. McNamara raised the sufficient-order question and reported computations consistent with the all-weak analogue of Conjecture 5.3 in their 2023 paper Quasisymmetric functions distinguishing trees.",
+      "motivation": "The weak partition enumerator records how assignments respect the order of a poset. Principal specialization compresses that information to a single polynomial. The question asks whether this smaller invariant still distinguishes tree posets when the number of variables is one fewer than the number of elements.",
+      "statement": "For every integer $n\\ge 2$, let $P$ and $Q$ be finite posets with exactly $n$ elements each, whose undirected Hasse diagrams are trees. Does\n$$W_{n-1}(P;q)=W_{n-1}(Q;q)$$\nimply that $P$ and $Q$ are isomorphic as posets?",
+      "title": "Does weak principal specialization in one fewer variable distinguish tree posets?"
+    },
+    "zh": {
+      "contribution": "本题固定了主特化的阶数。对于两个元素个数相同的树形偏序，如果每一种赋值总和所对应的保序映射数目都相同，问题是这两个偏序是否必定同构。",
+      "credit": "Jean-Christophe Aval、Karimatou Djenabou 和 Peter R. W. McNamara 在二〇二三年的论文《Quasisymmetric functions distinguishing trees》中提出了哪些阶数足以区分树形偏序的问题，并报告了与猜想 5.3 的全弱版本相符的计算结果。",
+      "motivation": "全弱偏序分拆生成函数记录赋值如何保持偏序关系，主特化把这些信息压缩成一个单变量多项式。本题问，当变量数比元素数少一时，这个压缩后的不变量是否仍能区分树形偏序。",
+      "statement": "对每个整数 $n\\ge 2$，设 $P$ 和 $Q$ 是各有恰好 $n$ 个元素的有限偏序，且二者的无向哈斯图都是树。若\n$$W_{n-1}(P;q)=W_{n-1}(Q;q),$$\n是否必有 $P$ 与 $Q$ 作为偏序同构？",
+      "title": "变量数比元素数少一的全弱主特化能否区分树形偏序"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-222833-B373-WeakPrincipalSpecializationWithOneFewerVariableForTreePosets",
+  "review_scope": {
+    "boundary_cases": "At size two, the palette contains only zero and both tree posets are two-element chains. Degrees above the maximum attainable sum have zero counts on both sides.",
+    "correspondence": {
+      "conclusion": "There exists an order isomorphism between the two posets.",
+      "correspondence": "The Lean proposition expresses polynomial equality by comparing the counts at each natural degree. The tree assumptions use the undirected cover graphs, and the consequent is the existence of an order isomorphism.",
+      "definitions": "The all-weak specialization sums a monomial over weakly order-preserving maps to the zero-based palette. Its exponent is the sum of the assigned values. The undirected Hasse graph joins pairs of elements related by a cover.",
+      "hypotheses": "Both carriers are finite partial orders of the same specified size, at least two. Both undirected Hasse graphs are trees. The specialization has one fewer variable than the common size and agrees between the two posets.",
+      "reviewer": "site-review-3OHd25Z1mjFSpxp0f46FG-2crwYjbAyTB-QaSYoqdt4",
+      "scope": "The question fixes one specialization order for each size and includes all tree posets at that size, with rooted tree posets as a special case. The paper presents the all-weak version with computational support.",
+      "source_statement": "For every integer $n\\ge 2$ and every pair of tree posets $P,Q$ of size $n$, does $W_{n-1}(P;q)=W_{n-1}(Q;q)$ imply $P\\cong Q$ as posets? This is the all-weak instance of Conjecture 5.3 identified in Section 5.3 on journal pages 612–613."
+    },
+    "dependencies": "The formal statement uses Mathlib partial orders, finite types, simple graphs, tree predicates, monotone maps, finite sums, cardinalities, and order isomorphisms. The source interpretation uses Definition 2.3, equation (3), and the specialization rule in Section 5.3.",
+    "domains": "The size, palette order, and coefficient degrees use natural numbers. Each palette consists of the consecutive values starting at zero. Both poset carriers are finite, and their graph vertices are their poset elements. The source polynomial has integer coefficients.",
+    "nonvacuity": "Finite chains give tree posets at every allowed size. Each has an all-zero admissible assignment. Identifying a poset with a relabeled copy gives pairwise instances of the polynomial equality hypothesis.",
+    "preparer": "site-publication-ef5b5efc6662da4fcd0dc9a28b898d93f4c96f1b",
+    "reviewer": "site-review-3OHd25Z1mjFSpxp0f46FG-2crwYjbAyTB-QaSYoqdt4",
+    "source_sha256": "15acf85c084d0e235b88785ed4f06e28caad72acf4e28ac5d268ad8af204ba13",
+    "target_digest": "43539452728526e8d238136f0dfae1f65e0abf8cf46f9a532c9f6b7ea692ca5e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jean-Christophe Aval",
+      "Karimatou Djenabou",
+      "Peter R. W. McNamara"
+    ],
+    "locator": "Section Five, subsection Three, discussion across pages 612 and 613, the all-weak analogue of Conjecture Five dot Three.",
+    "path": "README.md",
+    "prior_credit": "Jean-Christophe Aval, Karimatou Djenabou, and Peter R. W. McNamara posed the sufficient-order question and reported computational evidence consistent with the all-weak analogue at one fewer variable than elements.",
+    "revision": "ef5b5efc6662da4fcd0dc9a28b898d93f4c96f1b",
+    "sha256": "15acf85c084d0e235b88785ed4f06e28caad72acf4e28ac5d268ad8af204ba13"
+  },
+  "source_digest": "15acf85c084d0e235b88785ed4f06e28caad72acf4e28ac5d268ad8af204ba13",
+  "sources": {
+    "README.md": {
+      "sha256": "15acf85c084d0e235b88785ed4f06e28caad72acf4e28ac5d268ad8af204ba13"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let hasse (α : Type) [PartialOrder α] : SimpleGraph α :=\n    let covers (a b : α) : Prop := a < b ∧ ¬ (∃ c : α, a < c ∧ c < b)\n    { Adj := fun a b => covers a b ∨ covers b a\n      symm := by\n        constructor\n        intro a b adjacent\n        rcases adjacent with cover | cover\n        · exact Or.inr cover\n        · exact Or.inl cover\n      loopless := by\n        constructor\n        intro a adjacent\n        rcases adjacent with cover | cover\n        · exact (lt_irrefl a) cover.1\n        · exact (lt_irrefl a) cover.1 }\n  let coefficient (α : Type) [Fintype α] [PartialOrder α] (k d : ℕ) : ℕ :=\n    Nat.card {f : α → Fin k //\n      Monotone f ∧ Finset.sum (Finset.univ : Finset α) (fun a => (f a).val) = d}\n  ∀ (n : ℕ), 2 ≤ n →\n    ∀ (P Q : Type) [Fintype P] [Fintype Q] [PartialOrder P] [PartialOrder Q],\n      Fintype.card P = n →\n      Fintype.card Q = n →\n      (hasse P).IsTree →\n      (hasse Q).IsTree →\n      (∀ d : ℕ, coefficient P (n - 1) d = coefficient Q (n - 1) d) →\n      Nonempty (OrderIso P Q)\n",
+    "state": "preparing",
+    "target_digest": "43539452728526e8d238136f0dfae1f65e0abf8cf46f9a532c9f6b7ea692ca5e"
+  },
+  "target_id": "proposition"
+}
